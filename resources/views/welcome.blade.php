@@ -64,7 +64,11 @@
             <div class='Cat{{$produto->categoria}}'>
                 <p>Produto: {{$produto->nome}}</p>
                 <p>Preço: R${{$produto->preco}}</p>
-                <img src="/img/produtos/{{$produto->image}}" width="200" height="200"> 
+                @if($produto->image == NULL)
+                    <img src="/img/produtos/placeholder3.png" width="200" height="200"> 
+                @else
+                    <img src="/img/produtos/{{$produto->image}}" width="200" height="200"> 
+                @endif
                 <a href="/produtos/{{$produto->id}}" class='btn btn-primary' id="saiba_mais"> Saiba mais</a>
             </div>
         @endforeach

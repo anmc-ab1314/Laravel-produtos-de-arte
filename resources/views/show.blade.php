@@ -54,7 +54,11 @@
         <div class='col-md10 offset-md-i'>
             <div class='row'>
                 <div id="image-container" class="col-md-6">
-                    <img src="/img/produtos/{{$produto->image}}" class="img-fluid">
+                @if($produto->image == NULL)
+                    <img src="/img/produtos/placeholder3.png" class="image-fluid"> 
+                @else
+                    <img src="/img/produtos/{{$produto->image}}" class="image-fluid"> 
+                @endif
                 </div>
                 <div id=info-container class="col-md-6">
                     <h1>{{$produto->nome}}</h1>
