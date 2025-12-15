@@ -128,8 +128,31 @@ class ProductController extends Controller
 
         public function destroy($id){
 
-        Produto::findOrFail($id)->delete();
+        
+        $produto = Produto::findOrFail($id);
 
+        $path = public_path("img\produtos\\" . $produto->image);
+
+        if($produto->image){
+            if(file_exists($path)){
+
+                unlink($path);     
+                $produto->delete();
+
+            }
+            else{
+
+                return redirect('/produtos/{id}')-> with('msg', 'Erro: arquivo de imagem não existe.');
+            
+            }
+
+        }else{
+           
+            $produto->delete();
+        
+        }
+
+    
         return redirect('/')-> with('msg', 'Produto excluído com sucesso.');
         }
 
