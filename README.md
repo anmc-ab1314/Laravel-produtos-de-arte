@@ -1,4 +1,4 @@
-##Para executar esse projeto 
+# Para executar esse projeto 
 
 No terminal:\
 1: >cd "caminho do projeto"\
