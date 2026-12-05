@@ -12,4 +12,4 @@ No terminal:\
 No terminal:
 7: >php artisan migrate\
 8: >php artisan key:generate\
-9: >php artisan serve\
+9: >php artisan serve
