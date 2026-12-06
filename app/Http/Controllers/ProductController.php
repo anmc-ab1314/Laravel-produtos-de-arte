@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Produto;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+
 
 class ProductController extends Controller
 {
@@ -135,15 +135,13 @@ class ProductController extends Controller
 
         if($produto->image){
             if(file_exists($path)){
-
                 unlink($path);     
                 $produto->delete();
 
             }
             else{
-
-                return redirect('/produtos/{id}')-> with('msg', 'Erro: arquivo de imagem não existe.');
-            
+                $produto->delete();
+                
             }
 
         }else{
@@ -158,15 +156,39 @@ class ProductController extends Controller
 
         public function edit($id){
 
-        $produto = Produto::findOrFail($id);
+            $produto = Produto::findOrFail($id);
 
-        return view('edit', ['produto'=>$produto]);
+            return view('edit', ['produto'=>$produto]);
         }
+
 
         public function update(Request $request){
 
-        Produto::findOrFail($request->id)->update($request->all());
+            $data = $request->all();
+            $produto = Produto::findOrFail($request->id);
+            
+            
+    
+            if($request->hasFile('image') && $request->file('image')->isValid()){
 
-        return redirect('/produtos');
+                $path = public_path("img\produtos\\" . $produto->image);
+                if(file_exists($path)){
+                    unlink($path);
+                }
+
+                $requestImage = $request->image;
+                $extension = $requestImage->extension();
+                $imageName = md5($requestImage->getClientOriginalName() . strtotime("now")) . ("." . $extension);
+                $request->image->move(public_path('img/produtos'), $imageName);
+                $data['image'] = $imageName;
+            }else{
+                unset($data['image']);
+            }
+            
+            $produto->update($data);
+
+            return redirect('/produtos');
+        
+            }
         }
-}
+
